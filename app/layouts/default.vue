@@ -160,7 +160,18 @@ onMounted(async () => {
       :ui="{ footer: 'lg:border-t lg:border-default' }"
     >
       <template #header="{ collapsed }">
-        <TeamsMenu :collapsed="collapsed" />
+        <NuxtLink
+          to="/"
+          class="flex items-center w-full whitespace-nowrap"
+          :class="{ 'justify-center': collapsed, 'gap-2': !collapsed }"
+        >
+          <!-- Could be your logo in real life -->
+          <Icon name="i-lucide-twitter" />
+          <!-- Hide the text on collapsed state and show only the icon -->
+          <span v-if="!collapsed">
+            My Brand Name
+          </span>
+        </NuxtLink>
       </template>
 
       <template #default="{ collapsed }">
